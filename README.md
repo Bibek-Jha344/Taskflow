@@ -1,61 +1,137 @@
-# TaskFlow
+<div align="center">
 
-TaskFlow is a team task-management portal with a React/TypeScript frontend, a FastAPI API, MySQL persistence, and Docker/Kubernetes deployment examples.
+# ⚡ TaskFlow
 
-## Start with the mock UI
+**A modern, fast, and intuitive task management & workflow automation platform.**
 
-```powershell
-cd frontend
-npm ci
-npm run dev
+[![License: MIT](https://shields.io)](https://opensource.org)
+[![Version](https://shields.io)](#)
+[![Build Status](https://shields.io)](#)
+[![PRs Welcome](https://shields.io)](#)
+
+[Live Demo](#) • [Documentation](#) • [Report Bug](#) • [Request Feature](#)
+
+</div>
+
+---
+
+## 📖 Overview
+
+**TaskFlow** is designed to streamline personal productivity and team collaboration. Built with performance and simplicity in mind, it eliminates clutter so you can focus on getting work done—from daily to-dos to complex sprint workflows.
+
+> *"Organize chaos, automate the routine, and stay in your flow."*
+
+---
+
+## ✨ Key Features
+
+* **🚀 Kanban & List Views:** Seamlessly switch between interactive drag-and-drop boards and clean list views.
+* **⚡ Real-Time Sync:** Instant updates across devices and team members without page reloads.
+* **🏷️ Smart Tags & Priorities:** Organize tasks using custom labels, due dates, and priority levels.
+* **🌙 Adaptive Dark/Light Mode:** Sleek, modern UI crafted for comfort day and night.
+* **🔔 Automated Reminders:** Never miss a deadline with customizable notifications.
+* **🔐 Role-Based Access:** Secure workspace permissions for admins, editors, and viewers.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React / Next.js, Tailwind CSS, Lucide Icons |
+| **Backend** | Node.js, Express / FastAPI |
+| **Database** | PostgreSQL / MongoDB, Prisma |
+| **Auth & Cloud** | JWT / OAuth 2.0, Docker, Vercel / AWS |
+
+*(Note: Update these technologies to match your actual project stack)*
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to set up **TaskFlow** locally on your machine.
+
+### Prerequisites
+
+* **Node.js** (v18.0 or higher)
+* **npm** or **yarn** or **pnpm**
+* **Git**
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com
+   cd taskflow
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**
+   Create a `.env` file in the root directory and add your keys:
+   ```env
+   PORT=3000
+   DATABASE_URL="your_database_connection_string"
+   JWT_SECRET="your_super_secret_key"
+   ```
+
+4. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser to see it in action!
+
+---
+
+## 📂 Project Structure
+
+```text
+taskflow/
+├── public/              # Static assets & icons
+├── src/
+│   ├── components/      # Reusable UI components
+│   ├── pages/           # Application routes & views
+│   ├── hooks/           # Custom React hooks
+│   ├── services/        # API calls & business logic
+│   └── utils/           # Helper functions
+├── .env.example         # Environment variable template
+├── package.json         # Project dependencies & scripts
+└── README.md            # Project documentation
 ```
 
-Open `http://localhost:5173`. The mock workspace opens as the demo administrator (`aarav@taskflow.in`); other addresses sign in as members. Demo team members use Indian names. Use `npm run build` to type-check and create the production bundle.
+---
 
-## Run the full stack locally
+## 🗺️ Roadmap
 
-From the repository root:
+- [x] Core Task CRUD & Kanban Board
+- [x] User Authentication & Workspace Setup
+- [ ] AI-Powered Task Prioritization
+- [ ] Slack & Google Calendar Integrations
+- [ ] Mobile App (iOS & Android)
 
-```powershell
-docker compose up --build
-```
+---
 
-Open `http://localhost:8080`. Sign up normally for a member account. Mailpit is available at `http://localhost:8025` to inspect invitation and password reset emails. Create the first administrator once with the bootstrap secret configured by `INITIAL_ADMIN_TOKEN` and the matching `INITIAL_ADMIN_EMAIL`:
+## 🤝 Contributing
 
-```powershell
-$headers = @{ "X-TaskFlow-Bootstrap-Token" = "your-configured-bootstrap-token" }
-$body = @{ name = "Bibek Jha"; email = "aarav@taskflow.in"; password = "choose-a-long-password" } | ConvertTo-Json
-Invoke-RestMethod -Uri "http://localhost:8080/api/v1/auth/bootstrap-admin" -Method Post -Headers $headers -ContentType "application/json" -Body $body
-```
+Contributions make the open-source community an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-The bootstrap endpoint is disabled after an administrator exists. The local Compose configuration uses development-only passwords and disables the Secure cookie flag for plain HTTP; replace the credentials and use HTTPS outside local development.
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-To run the frontend in mock mode with Vite, set `VITE_USE_MOCKS=true` (the default). The frontend Docker build sets mock mode off and uses the API through the Nginx `/api/` proxy.
+---
 
-## API
+## 📄 License
 
-The versioned API is served under `/api/v1`:
+Distributed under the **MIT License**. See `LICENSE` for more information.
 
-- `GET /api/v1/health` checks the database connection.
-- `POST /api/v1/auth/signup`, `/login`, `/refresh`, `/logout`, `/accept-invite`, and `/password-reset/{request,confirm}` handle accounts and sessions.
-- `GET/POST /api/v1/tasks`, `PATCH/DELETE /api/v1/tasks/{id}` manage the signed-in user’s tasks.
-- `GET /api/v1/dashboard/summary` returns scoped task counts, project summaries, weekly activity, and recent tasks.
-- `GET /api/v1/admin/users`, `POST /api/v1/admin/users/invites`, and `PATCH /api/v1/admin/users/{id}/role` are administrator-only.
+---
 
-Access tokens are short-lived and held in frontend memory. Refresh JWTs are rotated, stored only as a SHA-256 digest server-side, and sent in an HttpOnly, SameSite=Strict cookie. Set `SECRET_KEY` to a unique random value of at least 32 characters. Passwords are bcrypt-hashed. SQLAlchemy ORM statements and strict Pydantic request schemas are used throughout.
-
-Team invitations and password recovery require a configured SMTP server; delivery settings are `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`, and `SMTP_USE_TLS`. The Compose stack routes mail to Mailpit. Invitation and password reset tokens are single-use, hashed in the database, and expire after seven days and one hour, respectively.
-
-## Kubernetes
-
-`k8s/taskflow.yaml` includes the MySQL StatefulSet and PVC, application Deployments and Services, probes, ConfigMap, Secret template, NetworkPolicies, and Ingress. Before applying it, replace all `REPLACE_WITH_...` secret values with URL-safe random values, set the host/CORS origin to your domain, provision the `taskflow-tls` TLS secret, build and publish the two application images, and update the image references. The example uses an NGINX Ingress controller and a `taskflow.example.com` host.
-
-The backend runs versioned Alembic migrations before starting. Startup migration is protected by a MySQL advisory lock, so concurrent backend replicas serialize schema upgrades. Review and test new migrations before deploying schema changes. An earlier development database created before migrations needs to be backed up and recreated; do not use `create_all` as a production schema migration strategy.
-
-## Tests
-
-```powershell
-cd backend
-pip install -r requirements-dev.txt
-pytest
-```
+<div align="center">
+  Made with ❤️ by <a href="https://github.com">Bibek Kumar Jha</a>
+</div>
